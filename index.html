@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+<title>Device Health Check</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Device Health Check</span>
+    </div>
+    <div class="topbar-right">
+      <span id="scanTimestamp" class="scan-timestamp"></span>
+      <button id="scanBtn" class="scan-button">Scan this device</button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <section id="idleState" class="idle-state">
+      <h1>Know exactly what you're buying.</h1>
+      <p>This reads the machine's own hardware — battery wear, drive health, memory, CPU age, temperature — and gives you a plain verdict before you hand over the money.</p>
+      <button id="scanBtnCenter" class="scan-button scan-button-large">Scan this device</button>
+      <p class="idle-note">Takes about 10–20 seconds. Some readings need Windows; on other systems those rows will say so.</p>
+    </section>
+
+    <section id="scanningState" class="scanning-state hidden">
+      <div class="scan-line"></div>
+      <p>Reading hardware sensors…</p>
+    </section>
+
+    <section id="resultState" class="result-state hidden">
+
+      <div class="verdict-panel">
+        <div class="verdict-gauge">
+          <svg viewBox="0 0 200 120" class="gauge-svg" id="gaugeSvg">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-track" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-fill" id="gaugeFill" />
+          </svg>
+          <div class="gauge-number" id="gaugeNumber">--</div>
+          <div class="gauge-unit">out of 100</div>
+        </div>
+        <div class="verdict-copy">
+          <div class="verdict-label" id="verdictLabel">—</div>
+          <p class="verdict-advice" id="verdictAdvice"></p>
+          <p class="verdict-split" id="verdictSplit"></p>
+        </div>
+      </div>
+
+      <div class="factors-panel">
+        <h2>What was checked</h2>
+        <div id="factorsList" class="factors-list"></div>
+      </div>
+
+      <div class="rawdata-panel">
+        <h2>Full readout</h2>
+        <div id="rawSections" class="raw-sections"></div>
+      </div>
+
+      <p class="disclaimer">
+        Figures come directly from this machine's sensors and firmware via Windows system-information APIs.
+        Where a reading isn't exposed by this device or edition of Windows, that row says so instead of guessing —
+        treat those rows as unknown, not as "fine."
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
