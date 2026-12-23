@@ -1,0 +1,28 @@
+name: Build Windows installer
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrange folders
+        shell: bash
+        run: |
+          mkdir -p src/modules src/renderer
+          if [ -f main.js ]; then
+            mv main.js preload.js src/
+            mv index.html renderer.js style.css src/renderer/
+            mv data-collector.js scorer.js win-extra.js src/modules/
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeviceHealthCheck-installer
+          path: dist/*.exe
+          if-no-files-found: error
